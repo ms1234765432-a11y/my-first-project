@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лендинг | Красивый дизайн</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Roboto', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header / Навигация -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900 tracking-tight">Бренд</span>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors">Главная</a>
+                    <a href="#features" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors">Возможности</a>
+                    <a href="#about" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors">О нас</a>
+                    <a href="#pricing" class="text-gray-600 hover:text-indigo-600 font-medium transition-colors">Цены</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-indigo-600 transition-colors">Войти</a>
+                    <a href="#pricing" class="px-5 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Начать
+                    </a>
+                </div>
+                <button class="md:hidden text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-32 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold mb-6 uppercase tracking-wider">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                </span>
+                Новая версия запущена
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 tracking-tight leading-tight">
+                Создавайте невероятный <br class="hidden md:block" />
+                онлайн-опыт
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Платформа для создания современных веб-сайтов и приложений без необходимости писать код. Быстро, красиво и эффективно.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contact" class="px-8 py-4 bg-indigo-600 text-white text-lg font-medium rounded-xl hover:bg-indigo-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    Начать работу
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5L8 17"></path>
+                    </svg>
+                </a>
+                <a href="#features" class="px-8 py-4 bg-white text-gray-700 border border-gray-300 text-lg font-medium rounded-xl hover:bg-gray-50 transition-all shadow-md hover:shadow-lg">
+                    Узнать больше
+                </a>
+            </div>
+            <div class="mt-20 relative">
+                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl blur opacity-20"></div>
+                <div class="relative max-w-4xl mx-auto p-8 bg-white/50 backdrop-blur-sm rounded-2xl border border-white/20 shadow-2xl overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                            <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">99.9%</h3>
+                            <p class="text-sm text-gray-500">Уptime гарантия</p>
+                        </div>
+                        <div class="p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">50K+</h3>
+                            <p class="text-sm text-gray-500">Активных пользователей</p>
+                        </div>
+                        <div class="p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                            <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-4">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">24/7</h3>
+                            <p class="text-sm text-gray-500">Поддержка клиентов</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Почему выбирают нас</h2>
+                <div class="w-16 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                    Все инструменты, которые вам нужны для создания успешного онлайн-бизнеса в одном месте.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Быстрая загрузка</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Оптимизированная загрузка страниц ensures мгновенное открытие вашего сайта на любом устройстве.
+                    </p>
+                    <a href="#" class="text-indigo-600 font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Подробнее →
+                    </a>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Безопасность</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Используем современные стандарты шифрования для защиты ваших данных и конфиденциальности.
+                    </p>
+                    <a href="#" class="text-blue-600 font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Подробнее →
+                    </a>
+                </div>
+                <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">24/7 Поддержка</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        Наша команда готова помочь вам в любое время. Отвечаем на все ваши вопросы оперативно.
+                    </p>
+                    <a href="#" class="text-green-600 font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
+                        Подробнее →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-10 md:p-16 text-white shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-purple-600 rounded-full mix-blend-multiply filter opacity-30 blur-3xl"></div>
+                <div class="relative z-10 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Готовы начать?</h2>
+                    <p class="text-indigo-100 text-lg mb-10 max-w-lg mx-auto">
+                        Присоединяйтесь к тысячам довольных клиентов уже сегодня.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#contact" class="px-8 py-4 bg-white text-indigo-600 text-lg font-bold rounded-xl hover:bg-gray-100 transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                            Начать бесплатно
+                        </a>
+                        <a href="#" class="px-8 py-4 bg-transparent border border-white text-white text-lg font-bold rounded-xl hover:bg-white/10 transition-all">
+                            Посмотреть демо
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path>
+                            </svg>
+                        </div>
+                        <span class="text-xl font-bold text-white tracking-tight">Бренд</span>
+                    </div>
+                    <p class="text-sm text-gray-400 max-w-xs">
+                        Создаем beautiful веб-решения для вашего бизнеса с 2024 года.
+                    </p>
+                    <div class="mt-6 flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 00-11.5 6.004c-.065-.101-.089-.18-.097-.216l-.223-.104l-.027-.014a1 1 0 00-.31-.155c-.013-.01-.027-.014-.041-.021l-.3-.123c-.004-.002-.009-.007-.014-.01l-.006-.004c-.433-.175-.78-.427-.968-.595-.156-.14-.166-.248-.166-.248l-.149-.071c-.384-.193-.498-.477-.498-.785 0-.308-.114-.594-.286-.822-.9-1.22-2.144-2.052-3.604-2.052-2.717 0-4.92 2.475-4.92 5.526 0 .44.052.866.147 1.282C1.51 10.91 2.5 15.056 6.51 16.15c-.536-.04-1.01-.194-1.435-.485-.13-.14-.19-.319-.19-.506 0-.116.046-.264.144-.413l.001-.004c2.379 3.056 6.112 5.135 10.102 5.135 11.042 0 17.097-8.625 17.097-16.187 0-.246-.012-.488-.025-.73a9.775 9.775 0 00-2.642-.758c-.217-.09-.41-.19-.585-.298-.04-.025-.08-.057-.121-.082-.574-.356-1.23-.69-1.923-.943l-.129-.046c-.45-.17-.885-.395-1.307-.542l-.243-.084c-.493-.172-.94-.453-1.177-.634a2 2 0 00-.348-.21c-.03-.017-.064-.029-.096-.045a1 1 0 00-.24-.109c-.083-.034-.158-.077-.247-.103-.197-.058-.406-.095-.615-.117l-.221-.024c-.231-.027-.465-.036-.701-.045l-.165-.004c-.29-.004-.58.006-.872.011z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Продукт</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Функции</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Интеграции</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Цены</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Компания</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">О нас</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Блог</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Карьера</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Ресурсы</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Документация</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Справка</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Сообщество</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Статус</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-sm text-gray-500">
+                    &copy; 2024 Бренд. Все права защищены.
+                </p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Конфиденциальность</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Условия использования</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
