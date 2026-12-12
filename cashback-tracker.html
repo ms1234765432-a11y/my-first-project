@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Кэшбэк-трекер</title>
+<script src='https://cdn.tailwindcss.com'></script>
+<script src='https://unpkg.com/tesseract.js@5.0.3/dist/tesseract.min.js'></script>
+</head>
+<body class='bg-gray-50 text-gray-900 min-h-screen'>
+<nav class='bg-white shadow border-b'>
+  <div class='max-w-4xl mx-auto px-4 py-3 flex flex-wrap gap-2'>
+    <button onclick='showView("upload")' id='nav-upload' class='px-4 py-2 rounded-lg bg-blue-600 text-white font-medium shadow-sm'>Загрузить чек</button>
+    <button onclick='showView("manage")' id='nav-manage' class='px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 font-medium transition'>Все категории</button>
+    <button onclick='showView("selected")' id='nav-selected' class='px-4 py-2 rounded-lg text-gray-600 hover:bg-gray-100 font-medium transition'>Выбранные</button>
+  </div>
+</nav>
+
+<div class='max-w-4xl mx-auto px-4 py-8'>
+
+  <section id='view-upload' class='mb-8'>
+    <div class='bg-white rounded-xl shadow border p-6'>
+      <h2 class='text-lg font-bold mb-4 text-gray-800'>Загрузка чека</h2>
+      <div class='grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 items-end'>
+        <div class='flex flex-col'>
+          <label class='block text-sm font-medium text-gray-700 mb-2'>Изображение чека</label>
+          <input type='file' id='fileInput' accept='image/*' class='block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer'>
+        </div>
+        <div class='flex flex-col w-full md:w-auto'>
+          <label class='block text-sm font-medium text-gray-700 mb-2'>Банк</label>
+          <select id='bankSelect' class='block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500'>
+            <option value='Тинькофф Марина'>Тинькофф Марина</option>
+            <option value='Тинькофф Андрей'>Тинькофф Андрей</option>
+            <option value='Озон'>Озон</option>
+            <option value='Яндекс'>Яндекс</option>
+          </select>
+        </div>
+        <div class='flex flex-col w-full md:w-auto'>
+          <button onclick='startOcr()' id='ocrBtn' class='w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition'>Распознать и добавить</button>
+        </div>
+      </div>
+
+      <div id='previewArea' class='hidden mb-4 flex items-center gap-4'>
+        <img id='previewImg' class='w-48 h-32 object-cover rounded-lg border border-gray-200'>
+        <div class='text-sm text-gray-500'>Готово к распознаванию</div>
+      </div>
+
+      <div id='ocrStatus' class='mb-4 text-sm text-gray-500 hidden'></div>
+
+      <div id='ocrResult' class='hidden'>
+        <div class='flex justify-between items-center mb-3'>
+          <h3 class='font-semibold text-gray-800'>Распознанные категории</h3>
+          <span id='ocrCount' class='text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full'>0</span>
+        </div>
+        <div id='parsedList' class='space-y-2 mb-4'></div>
+        <div class='border-t pt-4'>
+          <h4 class='text-sm font-medium text-gray-700 mb-2'>Распознанный текст (редактировать при необходимости)</h4>
+          <textarea id='rawText' rows='4' class='w-full p-2 border border-gray-300 rounded bg-gray-50 text-sm' placeholder='Текст появится здесь...'></textarea>
+          <div class='mt-3 flex gap-2 sm:gap-4 flex-wrap'>
+            <button onclick='reparseRaw()' class='px-3 py-1.5 text-sm border border-gray-300 rounded hover:bg-gray-100 text-gray-700'>Распарсить текст снова</button>
+            <button onclick='addParsedAll()' class='px-3 py-1.5 bg-blue-600 text-white text-sm rounded hover:bg-blue-700'>Добавить все распознанные</button>
+          </div>
+        </div>
+        <div class='mt-4 border-t pt-4'>
+          <h4 class='text-sm font-medium text-gray-700 mb-3'>Добавить вручную</h4>
+          <div class='grid grid-cols-1 md:grid-cols-4 gap-3 items-end'>
+            <input id='manualCat' type='text' placeholder='Категория' class='px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500'>
+            <input id='manualPct' type='number' placeholder='%' class='px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 w-full md:w-auto'>
+            <button onclick='addManual()' class='py-2 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg font-medium'>Добавить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id='view-manage' class='hidden'>
+    <div class='bg-white rounded-xl shadow border p-6'>
+      <div class='flex justify-between items-center mb-4'>
+        <h2 class='text-lg font-bold text-gray-800'>Все добавленные категории</h2>
+        <span id='manageCount' class='text-sm text-gray-500'>0 записей</span>
+      </div>
+      <p class='text-sm text-gray-500 mb-4'>Отметьте категории, которые хотите отслеживать.</p>
+      <div id='manageList' class='space-y-4'></div>
+      <div class='mt-6 flex justify-end'>
+        <button onclick='showView("selected")' class='px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium shadow-sm'>Показать выбранные</button>
+      </div>
+    </div>
+  </section>
+
+  <section id='view-selected' class='hidden'>
+    <div class='bg-white rounded-xl shadow border p-6'>
+      <div class='flex justify-between items-center mb-6'>
+        <h2 class='text-lg font-bold text-gray-800'>Выбранные категории</h2>
+        <button onclick='showView("manage")' class='text-sm text-blue-600 hover:underline'>Вернуться к полному списку</button>
+      </div>
+      <p id='selectedEmpty' class='hidden text-center py-8 text-gray-500'>Нет выбранных категорий.</p>
+      <div id='selectedCards' class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'></div>
+    </div>
+  </section>
+
+</div>
+<script>
+const BANKS = ['Тинькофф Марина', 'Тинькофф Андрей', 'Озон', 'Яндекс'];
+let state = { banks: {}, selected: [] };
+let currentView = 'upload';
+let currentFile = null;
+let parsedEntries = [];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('cashbackTracker');
+    if (raw) state = JSON.parse(raw);
+  } catch (e) { console.error(e); }
+  if (!state.banks) state.banks = {};
+  if (!state.selected) state.selected = [];
+}
+
+function save() {
+  localStorage.setItem('cashbackTracker', JSON.stringify(state));
+  renderCurrent();
+}
+
+function renderCurrent() {
+  if (currentView === 'manage') renderManage();
+  if (currentView === 'selected') renderSelected();
+}
+
+function showView(view) {
+  currentView = view;
+  document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+  document.getElementById('view-' + view).classList.remove('hidden');
+
+  ['upload', 'manage', 'selected'].forEach(v => {
+    const btn = document.getElementById('nav-' + v);
+    if (v === view) {
+      btn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+      btn.classList.add('bg-blue-600', 'text-white');
+    } else {
+      btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+      btn.classList.remove('bg-blue-600', 'text-white');
+    }
+  });
+
+  if (view === 'manage') renderManage();
+  if (view === 'selected') renderSelected();
+}
+
+document.getElementById('fileInput').addEventListener('change', function (e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    alert('Пожалуйста, выберите изображение');
+    return;
+  }
+  currentFile = file;
+  const url = URL.createObjectURL(file);
+  document.getElementById('previewImg').src = url;
+  document.getElementById('previewArea').classList.remove('hidden');
+  document.getElementById('ocrResult').classList.add('hidden');
+});
+
+function parseText(text) {
+  const lines = text.split(/\r?\n/);
+  const out = [];
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) continue;
+    const m = t.match(/^(.+?)\s*[-–—]?\s*(\d+(?:[.,]\d+)?)\s*%?$/);
+    if (m) {
+      out.push({ category: m[1].trim(), percent: parseFloat(m[2].replace(',', '.')) });
+    }
+  }
+  return out;
+}
+
+async function startOcr() {
+  if (!currentFile) { alert('Выберите изображение'); return; }
+  const btn = document.getElementById('ocrBtn');
+  btn.disabled = true;
+  btn.textContent = 'Распознаю...';
+  const status = document.getElementById('ocrStatus');
+  status.classList.remove('hidden');
+  status.textContent = 'Загрузка языковых моделей Tesseract.js...';
+  try {
+    const { data } = await Tesseract.recognize(currentFile, 'rus+eng', {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          status.textContent = 'Распознавание: ' + Math.round(m.progress * 100) + '%';
+        }
+      }
+    });
+    const text = data.text || '';
+    document.getElementById('rawText').value = text;
+    parsedEntries = parseText(text);
+    const bankSelect = document.getElementById('bankSelect');
+    parsedEntries = parsedEntries.map(e => ({ ...e, bank: bankSelect.value }));
+    document.getElementById('ocrCount').textContent = parsedEntries.length;
+    renderParsedList();
+    document.getElementById('ocrResult').classList.remove('hidden');
+    if (parsedEntries.length === 0) {
+      status.textContent = 'Не удалось автоматически распарсить категории. Отредактируйте текст или добавьте вручную.';
+    } else {
+      status.textContent = 'Распознано категорий: ' + parsedEntries.length;
+    }
+  } catch (e) {
+    console.error(e);
+    status.textContent = 'Ошибка распознавания: ' + e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Распознать и добавить';
+  }
+}
+
+function renderParsedList() {
+  const container = document.getElementById('parsedList');
+  container.innerHTML = '';
+  const bankSelect = document.getElementById('bankSelect');
+  parsedEntries.forEach((e, i) => {
+    const div = document.createElement('div');
+    div.className = 'border border-gray-200 rounded p-3 bg-gray-50 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3';
+    const optionsHtml = BANKS.map(b => '<option value="' + escapeHtml(b) + '" ' + (b === (e.bank || bankSelect.value) ? 'selected' : '') + '>' + escapeHtml(b) + '</option>').join('');
+    div.innerHTML =
+      '<input type="text" value="' + escapeHtml(e.category) + '" class="flex-1 p-1 border border-gray-300 rounded text-sm" onchange="editParsed(' + i + ',\'category\',this.value)">' +
+      '<input type="number" value="' + (e.percent || 0) + '" step="0.1" class="w-16 p-1 border border-gray-300 rounded text-sm" onchange="editParsed(' + i + ',\'percent\',this.value)">' +
+      '<select class="border border-gray-300 rounded p-1 text-sm bg-white" onchange="editParsed(' + i + ',\'bank\',this.value)">' + optionsHtml + '</select>' +
+      '<button onclick="removeParsed(' + i + ')" class="text-red-500 hover:text-red-700 font-bold">&times;</button>';
+    container.appendChild(div);
+  });
+}
+
+window.editParsed = function (i, key, val) {
+  if (key === 'category') parsedEntries[i].category = val;
+  else if (key === 'percent') parsedEntries[i].percent = parseFloat(val) || 0;
+  else if (key === 'bank') parsedEntries[i].bank = val;
+};
+
+window.removeParsed = function (i) {
+  parsedEntries.splice(i, 1);
+  renderParsedList();
+  document.getElementById('ocrCount').textContent = parsedEntries.length;
+};
+
+function reparseRaw() {
+  parsedEntries = parseText(document.getElementById('rawText').value);
+  const bankSelect = document.getElementById('bankSelect');
+  parsedEntries = parsedEntries.map(e => ({ ...e, bank: e.bank || bankSelect.value }));
+  renderParsedList();
+  document.getElementById('ocrCount').textContent = parsedEntries.length;
+}
+
+function addParsedAll() {
+  const bankSelect = document.getElementById('bankSelect');
+  parsedEntries.forEach(e => addCategory(e.bank || bankSelect.value, e.category, e.percent));
+  parsedEntries = [];
+  renderParsedList();
+  document.getElementById('ocrCount').textContent = 0;
+  document.getElementById('ocrResult').classList.add('hidden');
+  showView('manage');
+}
+
+function addManual() {
+  const cat = document.getElementById('manualCat').value.trim();
+  const pct = document.getElementById('manualPct').value.trim();
+  const bank = document.getElementById('bankSelect').value;
+  if (!cat || !pct) { alert('Заполните категорию и процент'); return; }
+  addCategory(bank, cat, parseFloat(pct));
+  document.getElementById('manualCat').value = '';
+  document.getElementById('manualPct').value = '';
+  showView('manage');
+}
+
+function addCategory(bank, category, percent) {
+  if (!state.banks[bank]) state.banks[bank] = [];
+  state.banks[bank].push({ category: category, percent: parseFloat(percent) });
+  save();
+}
+
+function renderManage() {
+  const container = document.getElementById('manageList');
+  container.innerHTML = '';
+  let count = 0;
+  let any = false;
+  for (const bank in state.banks) {
+    const cats = state.banks[bank];
+    if (!cats.length) continue;
+    any = true;
+    count += cats.length;
+    const section = document.createElement('div');
+    section.className = 'mb-6';
+    section.innerHTML = '<h3 class="text-sm font-semibold text-gray-600 mb-2 uppercase tracking-wider">' + escapeHtml(bank) + '</h3><div class="space-y-1" id="cats-wrap"></div>';
+    const catDiv = section.querySelector('#cats-wrap');
+    cats.forEach(c => {
+      const isSel = state.selected.includes(c.category);
+      const label = document.createElement('label');
+      label.className = 'flex items-center justify-between p-2 border rounded hover:bg-gray-50 cursor-pointer group';
+      label.innerHTML =
+        '<div class="flex items-center gap-3">' +
+        '<input type="checkbox" class="rounded text-blue-600 focus:ring-blue-500" ' + (isSel ? 'checked' : '') + ' data-cat="' + escapeHtml(c.category) + '">' +
+        '<div>' +
+        '<div class="text-sm font-medium text-gray-800">' + escapeHtml(c.category) + '</div>' +
+        '<div class="text-xs text-gray-500">' + c.percent + '%</div>' +
+        '</div>' +
+        '</div>' +
+        '<span class="text-xs font-medium bg-gray-100 text-gray-600 px-2 py-0.5 rounded">' + c.percent + '%</span>';
+      const checkbox = label.querySelector('input[type="checkbox"]');
+      checkbox.addEventListener('change', function () { toggleSelect(c.category); });
+      catDiv.appendChild(label);
+    });
+    container.appendChild(section);
+  }
+  document.getElementById('manageCount').textContent = count + ' записей';
+  if (!any) {
+    container.innerHTML = '<p class="text-gray-500 text-center py-4">Категории пока не добавлены. Загрузите чек или добавьте вручную.</p>';
+    document.getElementById('manageCount').textContent = '0 записей';
+  }
+}
+
+function toggleSelect(category) {
+  const i = state.selected.indexOf(category);
+  if (i >= 0) state.selected.splice(i, 1);
+  else state.selected.push(category);
+  save();
+}
+
+function renderSelected() {
+  const container = document.getElementById('selectedCards');
+  const empty = document.getElementById('selectedEmpty');
+  container.innerHTML = '';
+  let count = 0;
+  for (const bank in state.banks) {
+    for (const c of state.banks[bank]) {
+      if (!state.selected.includes(c.category)) continue;
+      count++;
+      const card = document.createElement('div');
+      card.className = 'bg-white border rounded-xl p-4 shadow-sm hover:shadow-md transition';
+      card.innerHTML =
+        '<div class="flex justify-between items-start mb-2">' +
+        '<span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">' + escapeHtml(bank) + '</span>' +
+        '<button class="text-gray-400 hover:text-red-600" data-cat="' + escapeHtml(c.category) + '">✕</button>' +
+        '</div>' +
+        '<h3 class="text-base font-bold text-gray-800 mb-1">' + escapeHtml(c.category) + '</h3>' +
+        '<div class="text-2xl font-bold text-blue-600">' + c.percent + '%</div>';
+      const btn = card.querySelector('button');
+      btn.addEventListener('click', function () { toggleSelect(c.category); });
+      container.appendChild(card);
+    }
+  }
+  if (count === 0) {
+    empty.classList.remove('hidden');
+    container.classList.add('hidden');
+  } else {
+    empty.classList.add('hidden');
+    container.classList.remove('hidden');
+  }
+}
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+loadState();
+showView('upload');
+</script>
+</body>
+</html>
