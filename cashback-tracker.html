@@ -187,9 +187,17 @@ async function startOcr() {
         if (m.status === 'recognizing text') {
           status.textContent = 'Распознавание: ' + Math.round(m.progress * 100) + '%';
         }
-      }
+      },
+      prescaleImage: true,
+      contrast: true,
+      threshold: true,
+      noiseRemoval: true,
+      psm: '6',
+      oem: '3'
     });
-    const text = data.text || '';
+    let text = data.text || '';
+    // Отфильтруем мусор от иконок/логотипов: оставим только строки, содержащие хотя бы одну букву
+    text = text.split(/\r?\n/).filter(l => /[A-Za-zА-Яа-яЁё]/.test(l)).join('\n');
     document.getElementById('rawText').value = text;
     parsedEntries = parseText(text);
     const bankSelect = document.getElementById('bankSelect');
