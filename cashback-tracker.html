@@ -7,49 +7,49 @@
 <script src='https://cdn.tailwindcss.com'></script>
 <script src='https://unpkg.com/tesseract.js@5.0.3/dist/tesseract.min.js'></script>
 </head>
-<body class='bg-[#111A19] text-[#F8E794] min-h-screen'>
+<body class='bg-[#3D2B1F] text-[#E6D8C1] min-h-screen'>
 
 <!-- ЛЕНДИНГ -->
 <div id='landing' class='min-h-screen flex flex-col items-center justify-center p-4 text-center'>
-  <h1 class='text-4xl md:text-6xl font-bold text-[#284139] mb-2 tracking-tight'>Кэшбэк-трекер</h1>
-  <p class='text-[#8D9076] text-lg md:text-xl mb-8 max-w-md px-4 leading-relaxed'>Отслеживайте кэшбэк по картам разных банков. Загружайте чеки и выбирайте выгодные категории.</p>
+  <h1 class='text-4xl md:text-6xl font-bold text-[#E6D8C1] mb-2 tracking-tight'>Кэшбэк-трекер</h1>
+  <p class='text-[#8E9680] text-lg md:text-xl mb-8 max-w-md px-4 leading-relaxed'>Отслеживайте кэшбэк по картам разных банков. Загружайте чеки и выбирайте выгодные категории.</p>
   
   <div class='grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-md'>
-    <button onclick='openTracker("current")' id='btn-current' class='py-5 px-6 bg-[#284139] text-white rounded-2xl font-bold text-lg shadow-lg hover:bg-[#111A19] hover:shadow-xl transition-all border-2 border-[#F8E794]/20'>
-      Кэшбэк на <span id='month-current' class='block mt-1 text-[#BB6830] font-bold'></span>
+    <button onclick='openTracker("current")' id='btn-current' class='py-5 px-6 bg-[#3D2B1F] text-[#E6D8C1] rounded-2xl font-bold text-lg shadow-lg hover:bg-[#A37C76] hover:text-[#3D2B1F] hover:shadow-xl transition-all border-2 border-[#E6D8C1]/20'>
+      Кэшбэк на <span id='month-current' class='block mt-1 text-[#A37C76] font-bold'></span>
     </button>
-    <button onclick='openTracker("next")' id='btn-next' class='py-5 px-6 bg-[#8D9076] text-[#111A19] rounded-2xl font-bold text-lg shadow-lg hover:bg-[#F8E794] hover:shadow-xl transition-all border-2 border-[#284139]/20'>
-      Кэшбэк на <span id='month-next' class='block mt-1 text-[#111A19] font-bold'></span>
+    <button onclick='openTracker("next")' id='btn-next' class='py-5 px-6 bg-[#8E9680] text-[#3D2B1F] rounded-2xl font-bold text-lg shadow-lg hover:bg-[#D9B382] hover:text-[#3D2B1F] hover:shadow-xl transition-all border-2 border-[#3D2B1F]/20'>
+      Кэшбэк на <span id='month-next' class='block mt-1 text-[#3D2B1F] font-bold'></span>
     </button>
   </div>
   
-  <footer class='mt-12 py-6 border-t border-[#284139]/30 w-full max-w-md px-4'>
-    <p class='text-xs text-[#8D9076]'>Обновлено: <span id='landing-timestamp'></span></p>
+  <footer class='mt-12 py-6 border-t border-[#3D2B1F]/30 w-full max-w-md px-4'>
+    <p class='text-xs text-[#8E9680]'>Обновлено: <span id='landing-timestamp'></span></p>
   </footer>
 </div>
 
 <!-- ТРЕКЕР -->
 <div id='tracker' class='hidden min-h-screen'>
-  <nav class='bg-[#284139] shadow border-b border-[#8D9076]/30 sticky top-0 z-20'>
+  <nav class='bg-[#3D2B1F] shadow border-b border-[#8E9680]/30 sticky top-0 z-20'>
     <div class='max-w-4xl mx-auto px-4 py-3 flex flex-wrap gap-2 justify-center'>
-      <button onclick='showView("upload")' id='nav-upload' class='px-4 py-2 rounded-lg bg-[#BB6830] text-[#111A19] font-medium shadow-sm'>Загрузить чек</button>
-      <button onclick='showView("manage")' id='nav-manage' class='px-4 py-2 rounded-lg text-[#F8E794] hover:bg-[#8D9076] hover:text-[#111A19] font-medium transition'>Все категории</button>
-      <button onclick='showView("selected")' id='nav-selected' class='px-4 py-2 rounded-lg text-[#F8E794] hover:bg-[#8D9076] hover:text-[#111A19] font-medium transition'>Выбранные</button>
+      <button onclick='showView("upload")' id='nav-upload' class='px-4 py-2 rounded-lg bg-[#A37C76] text-[#3D2B1F] font-medium shadow-sm'>Загрузить чек</button>
+      <button onclick='showView("manage")' id='nav-manage' class='px-4 py-2 rounded-lg text-[#E6D8C1] hover:bg-[#8E9680] hover:text-[#3D2B1F] font-medium transition'>Все категории</button>
+      <button onclick='showView("selected")' id='nav-selected' class='px-4 py-2 rounded-lg text-[#E6D8C1] hover:bg-[#8E9680] hover:text-[#3D2B1F] font-medium transition'>Выбранные</button>
     </div>
   </nav>
 
   <div class='max-w-4xl mx-auto px-4 py-8'>
     <section id='view-upload' class='mb-8'>
-      <div class='bg-[#284139] rounded-xl shadow border border-[#8D9076]/30 p-6'>
-        <h2 class='text-lg font-bold mb-4 text-[#F8E794]'>Загрузка чека</h2>
+      <div class='bg-[#3D2B1F] rounded-xl shadow border border-[#8E9680]/30 p-6'>
+        <h2 class='text-lg font-bold mb-4 text-[#E6D8C1]'>Загрузка чека</h2>
         <div class='grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 items-end'>
           <div class='flex flex-col'>
-            <label class='block text-sm font-medium text-[#8D9076] mb-2'>Изображение чека</label>
-            <input type='file' id='fileInput' accept='image/*' class='block w-full text-sm text-[#F8E794] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[#BB6830]/20 file:text-[#BB6830] hover:file:bg-[#BB6830]/40 cursor-pointer'>
+            <label class='block text-sm font-medium text-[#8E9680] mb-2'>Изображение чека</label>
+            <input type='file' id='fileInput' accept='image/*' class='block w-full text-sm text-[#E6D8C1] file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-[#A37C76]/20 file:text-[#A37C76] hover:file:bg-[#A37C76]/40 cursor-pointer'>
           </div>
           <div class='flex flex-col w-full md:w-auto'>
-            <label class='block text-sm font-medium text-[#8D9076] mb-2'>Банк</label>
-            <select id='bankSelect' class='block w-full px-3 py-2 border border-[#8D9076] rounded-lg shadow-sm focus:ring-[#BB6830] focus:border-[#BB6830] bg-[#111A19] text-[#F8E794]'>
+            <label class='block text-sm font-medium text-[#8E9680] mb-2'>Банк</label>
+            <select id='bankSelect' class='block w-full px-3 py-2 border border-[#8E9680] rounded-lg shadow-sm focus:ring-[#A37C76] focus:border-[#A37C76] bg-[#3D2B1F] text-[#E6D8C1]'>
               <option value='Тинькофф Марина'>Тинькофф Марина</option>
               <option value='Тинькофф Андрей'>Тинькофф Андрей</option>
               <option value='Озон'>Озон</option>
@@ -57,36 +57,36 @@
             </select>
           </div>
           <div class='flex flex-col w-full md:w-auto'>
-            <button onclick='startOcr()' id='ocrBtn' class='w-full py-2 px-4 bg-[#BB6830] hover:bg-[#F8E794] text-[#111A19] rounded-lg font-medium shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition'>Распознать и добавить</button>
+            <button onclick='startOcr()' id='ocrBtn' class='w-full py-2 px-4 bg-[#A37C76] hover:bg-[#D9B382] text-[#3D2B1F] rounded-lg font-medium shadow-sm disabled:opacity-50 disabled:cursor-not-allowed transition'>Распознать и добавить</button>
           </div>
         </div>
 
         <div id='previewArea' class='hidden mb-4 flex items-center gap-4'>
-          <img id='previewImg' class='w-48 h-32 object-cover rounded-lg border border-[#8D9076]'>
-          <div class='text-sm text-[#8D9076]'>Готово к распознаванию</div>
+          <img id='previewImg' class='w-48 h-32 object-cover rounded-lg border border-[#8E9680]'>
+          <div class='text-sm text-[#8E9680]'>Готово к распознаванию</div>
         </div>
 
-        <div id='ocrStatus' class='mb-4 text-sm text-[#8D9076] hidden'></div>
+        <div id='ocrStatus' class='mb-4 text-sm text-[#8E9680] hidden'></div>
 
         <div id='ocrResult' class='hidden'>
           <div class='flex justify-between items-center mb-3'>
-            <h3 class='font-semibold text-[#F8E794]'>Распознанные категории</h3>
-            <span id='ocrCount' class='text-xs bg-[#BB6830]/20 text-[#BB6830] px-2 py-0.5 rounded-full'>0</span>
+            <h3 class='font-semibold text-[#E6D8C1]'>Распознанные категории</h3>
+            <span id='ocrCount' class='text-xs bg-[#A37C76]/20 text-[#A37C76] px-2 py-0.5 rounded-full'>0</span>
           </div>
           <div id='parsedList' class='space-y-2 mb-4'></div>
-          <div class='border-t border-[#8D9076]/30 pt-4'>
-            <h4 class='text-sm font-medium text-[#F8E794] mb-2'>Править найденные категории</h4>
-            <p class='text-xs text-[#8D9076] mb-3'>Исправьте название или процент, если OCR ошибся</p>
+          <div class='border-t border-[#8E9680]/30 pt-4'>
+            <h4 class='text-sm font-medium text-[#E6D8C1] mb-2'>Править найденные категории</h4>
+            <p class='text-xs text-[#8E9680] mb-3'>Исправьте название или процент, если OCR ошибся</p>
             <div class='mb-4'>
-              <button onclick='addParsedAll()' class='w-full py-2 px-4 bg-[#BB6830] hover:bg-[#F8E794] text-[#111A19] rounded-lg font-medium shadow-sm'>Добавить все распознанные</button>
+              <button onclick='addParsedAll()' class='w-full py-2 px-4 bg-[#A37C76] hover:bg-[#D9B382] text-[#3D2B1F] rounded-lg font-medium shadow-sm'>Добавить все распознанные</button>
             </div>
           </div>
-          <div class='mt-4 border-t border-[#8D9076]/30 pt-4'>
-            <h4 class='text-sm font-medium text-[#F8E794] mb-3'>Добавить категорию вручную</h4>
+          <div class='mt-4 border-t border-[#8E9680]/30 pt-4'>
+            <h4 class='text-sm font-medium text-[#E6D8C1] mb-3'>Добавить категорию вручную</h4>
             <div class='grid grid-cols-1 md:grid-cols-4 gap-3 items-end'>
-              <input id='manualCat' type='text' placeholder='Название категории' class='px-3 py-2 border border-[#8D9076] rounded-lg focus:ring-[#BB6830] focus:border-[#BB6830] bg-[#111A19] text-[#F8E794]'>
-              <input id='manualPct' type='number' placeholder='%' class='px-3 py-2 border border-[#8D9076] rounded-lg focus:ring-[#BB6830] focus:border-[#BB6830] bg-[#111A19] text-[#F8E794] w-full md:w-auto'>
-              <button onclick='addManual()' class='py-2 px-4 bg-[#BB6830] hover:bg-[#F8E794] text-[#111A19] rounded-lg font-medium'>Добавить</button>
+              <input id='manualCat' type='text' placeholder='Название категории' class='px-3 py-2 border border-[#8E9680] rounded-lg focus:ring-[#A37C76] focus:border-[#A37C76] bg-[#3D2B1F] text-[#E6D8C1]'>
+              <input id='manualPct' type='number' placeholder='%' class='px-3 py-2 border border-[#8E9680] rounded-lg focus:ring-[#A37C76] focus:border-[#A37C76] bg-[#3D2B1F] text-[#E6D8C1] w-full md:w-auto'>
+              <button onclick='addManual()' class='py-2 px-4 bg-[#A37C76] hover:bg-[#D9B382] text-[#3D2B1F] rounded-lg font-medium'>Добавить</button>
             </div>
           </div>
         </div>
@@ -94,34 +94,34 @@
     </section>
 
     <section id='view-manage' class='hidden'>
-      <div class='bg-[#284139] rounded-xl shadow border border-[#8D9076]/30 p-6'>
+      <div class='bg-[#3D2B1F] rounded-xl shadow border border-[#8E9680]/30 p-6'>
         <div class='flex justify-between items-center mb-4'>
-          <h2 class='text-lg font-bold text-[#F8E794]'>Все добавленные категории</h2>
-          <span id='manageCount' class='text-sm text-[#8D9076]'>0 записей</span>
+          <h2 class='text-lg font-bold text-[#E6D8C1]'>Все добавленные категории</h2>
+          <span id='manageCount' class='text-sm text-[#8E9680]'>0 записей</span>
         </div>
-        <p class='text-sm text-[#8D9076] mb-4'>Отметьте категории, которые хотите отслеживать.</p>
+        <p class='text-sm text-[#8E9680] mb-4'>Отметьте категории, которые хотите отслеживать.</p>
         <div id='manageList' class='space-y-4'></div>
         <div class='mt-6 flex justify-end'>
-          <button onclick='showView("selected")' class='px-5 py-2 bg-[#BB6830] hover:bg-[#F8E794] text-[#111A19] rounded-lg font-medium shadow-sm'>Показать выбранные</button>
+          <button onclick='showView("selected")' class='px-5 py-2 bg-[#A37C76] hover:bg-[#D9B382] text-[#3D2B1F] rounded-lg font-medium shadow-sm'>Показать выбранные</button>
         </div>
       </div>
     </section>
 
     <section id='view-selected' class='hidden'>
-      <div class='bg-[#284139] rounded-xl shadow border border-[#8D9076]/30 p-6'>
+      <div class='bg-[#3D2B1F] rounded-xl shadow border border-[#8E9680]/30 p-6'>
         <div class='flex justify-between items-center mb-6'>
-          <h2 class='text-lg font-bold text-[#F8E794]'>Выбранные категории</h2>
-          <button onclick='showView("manage")' class='text-sm text-[#BB6830] hover:text-[#F8E794] underline'>Вернуться к полному списку</button>
+          <h2 class='text-lg font-bold text-[#E6D8C1]'>Выбранные категории</h2>
+          <button onclick='showView("manage")' class='text-sm text-[#A37C76] hover:text-[#E6D8C1] underline'>Вернуться к полному списку</button>
         </div>
-        <p id='selectedEmpty' class='hidden text-center py-8 text-[#8D9076]'>Нет выбранных категорий.</p>
+        <p id='selectedEmpty' class='hidden text-center py-8 text-[#8E9680]'>Нет выбранных категорий.</p>
         <div id='selectedCards' class='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'></div>
       </div>
     </section>
 
   </div>
   
-  <footer class='mt-8 py-4 border-t border-[#284139]/30 text-center'>
-    <p class='text-xs text-[#8D9076]'>Обновлено: <span id='tracker-timestamp'></span></p>
+  <footer class='mt-8 py-4 border-t border-[#3D2B1F]/30 text-center'>
+    <p class='text-xs text-[#8E9680]'>Обновлено: <span id='tracker-timestamp'></span></p>
   </footer>
 </div>
 <script>
@@ -131,7 +131,6 @@ let currentView = 'upload';
 let currentFile = null;
 let parsedEntries = [];
 
-// UTC+3 время
 function getUTC3Date() {
   return new Date(Date.now() + 3 * 60 * 60 * 1000);
 }
@@ -196,11 +195,11 @@ function showView(view) {
   ['upload', 'manage', 'selected'].forEach(v => {
     const btn = document.getElementById('nav-' + v);
     if (v === view) {
-      btn.classList.remove('text-[#F8E794]', 'hover:bg-[#8D9076]', 'hover:text-[#111A19]');
-      btn.classList.add('bg-[#BB6830]', 'text-[#111A19]');
+      btn.classList.remove('text-[#E6D8C1]', 'hover:bg-[#8E9680]', 'hover:text-[#3D2B1F]');
+      btn.classList.add('bg-[#A37C76]', 'text-[#3D2B1F]');
     } else {
-      btn.classList.add('text-[#F8E794]', 'hover:bg-[#8D9076]', 'hover:text-[#111A19]');
-      btn.classList.remove('bg-[#BB6830]', 'text-[#111A19]');
+      btn.classList.add('text-[#E6D8C1]', 'hover:bg-[#8E9680]', 'hover:text-[#3D2B1F]');
+      btn.classList.remove('bg-[#A37C76]', 'text-[#3D2B1F]');
     }
   });
 
@@ -354,11 +353,11 @@ function renderParsedList() {
   const bankSelect = document.getElementById('bankSelect');
   parsedEntries.forEach((e, i) => {
     const div = document.createElement('div');
-    div.className = 'border border-[#8D9076]/30 rounded p-3 bg-[#111A19] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3';
+    div.className = 'border border-[#8E9680]/30 rounded p-3 bg-[#3D2B1F] flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3';
     div.innerHTML =
-      '<input type="text" value="' + escapeHtml(e.category) + '" class="flex-1 p-1 border border-[#8D9076] rounded text-sm text-[#F8E794] focus:ring-[#BB6830] focus:border-[#BB6830]" onchange="editParsed(' + i + ',\'category\',this.value)">' +
-      '<input type="number" value="' + (e.percent || 0) + '" step="0.1" class="w-20 p-1 border border-[#8D9076] rounded text-sm text-[#F8E794] focus:ring-[#BB6830] focus:border-[#BB6830]" onchange="editParsed(' + i + ',\'percent\',this.value)">' +
-      '<button onclick="removeParsed(' + i + ')" class="text-[#BB6830] hover:text-[#F8E794] font-bold">&times;</button>';
+      '<input type="text" value="' + escapeHtml(e.category) + '" class="flex-1 p-1 border border-[#8E9680] rounded text-sm text-[#E6D8C1] focus:ring-[#A37C76] focus:border-[#A37C76]" onchange="editParsed(' + i + ',\'category\',this.value)">' +
+      '<input type="number" value="' + (e.percent || 0) + '" step="0.1" class="w-20 p-1 border border-[#8E9680] rounded text-sm text-[#E6D8C1] focus:ring-[#A37C76] focus:border-[#A37C76]" onchange="editParsed(' + i + ',\'percent\',this.value)">' +
+      '<button onclick="removeParsed(' + i + ')" class="text-[#A37C76] hover:text-[#E6D8C1] font-bold">&times;</button>';
     container.appendChild(div);
   });
 }
@@ -407,21 +406,21 @@ function renderManage() {
     count += entry.items.length;
     const section = document.createElement('div');
     section.className = 'mb-6';
-    section.innerHTML = '<h3 class="text-sm font-semibold text-[#8D9076] mb-2 uppercase tracking-wider">' + escapeHtml(entry.bank) + '</h3><div class="space-y-1" id="cats-wrap"></div>';
+    section.innerHTML = '<h3 class="text-sm font-semibold text-[#8E9680] mb-2 uppercase tracking-wider">' + escapeHtml(entry.bank) + '</h3><div class="space-y-1" id="cats-wrap"></div>';
     const catDiv = section.querySelector('#cats-wrap');
     entry.items.forEach(c => {
       const sel = isSelected(entry.bank, c.category);
       const label = document.createElement('label');
-      label.className = 'flex items-center justify-between p-2 border border-[#8D9076]/30 rounded hover:bg-[#8D9076]/10 cursor-pointer group';
+      label.className = 'flex items-center justify-between p-2 border border-[#8E9680]/30 rounded hover:bg-[#8E9680]/10 cursor-pointer group';
       label.innerHTML =
         '<div class="flex items-center gap-3">' +
-        '<input type="checkbox" class="rounded text-[#BB6830] focus:ring-[#BB6830]" ' + (sel ? 'checked' : '') + '>' +
+        '<input type="checkbox" class="rounded text-[#A37C76] focus:ring-[#A37C76]" ' + (sel ? 'checked' : '') + '>' +
         '<div>' +
-        '<div class="text-sm font-medium text-[#F8E794]">' + escapeHtml(c.category) + '</div>' +
-        '<div class="text-xs text-[#8D9076]">' + c.percent + '%</div>' +
+        '<div class="text-sm font-medium text-[#E6D8C1]">' + escapeHtml(c.category) + '</div>' +
+        '<div class="text-xs text-[#8E9680]">' + c.percent + '%</div>' +
         '</div>' +
         '</div>' +
-        '<span class="text-xs font-medium bg-[#8D9076]/20 text-[#BB6830] px-2 py-0.5 rounded">' + c.percent + '%</span>';
+        '<span class="text-xs font-medium bg-[#8E9680]/20 text-[#A37C76] px-2 py-0.5 rounded">' + c.percent + '%</span>';
       const checkbox = label.querySelector('input[type="checkbox"]');
       checkbox.addEventListener('change', function () { toggleSelect(entry.bank, c.category); });
       catDiv.appendChild(label);
@@ -430,7 +429,7 @@ function renderManage() {
   }
   document.getElementById('manageCount').textContent = count + ' записей';
   if (!any) {
-    container.innerHTML = '<p class="text-[#8D9076] text-center py-4">Категории пока не добавлены. Загрузите чек или добавьте вручную.</p>';
+    container.innerHTML = '<p class="text-[#8E9680] text-center py-4">Категории пока не добавлены. Загрузите чек или добавьте вручную.</p>';
     document.getElementById('manageCount').textContent = '0 записей';
   }
 }
@@ -446,14 +445,14 @@ function renderSelected() {
       if (!isSelected(entry.bank, c.category)) continue;
       count++;
       const card = document.createElement('div');
-      card.className = 'bg-[#284139] border border-[#8D9076]/30 rounded-xl p-4 shadow-sm hover:shadow-md transition';
+      card.className = 'bg-[#3D2B1F] border border-[#8E9680]/30 rounded-xl p-4 shadow-sm hover:shadow-md transition';
       card.innerHTML =
         '<div class="flex justify-between items-start mb-2">' +
-        '<span class="text-xs font-semibold bg-[#BB6830]/20 text-[#BB6830] px-2 py-0.5 rounded">' + escapeHtml(entry.bank) + '</span>' +
-        '<button class="text-[#8D9076] hover:text-[#F8E794]">✕</button>' +
+        '<span class="text-xs font-semibold bg-[#A37C76]/20 text-[#A37C76] px-2 py-0.5 rounded">' + escapeHtml(entry.bank) + '</span>' +
+        '<button class="text-[#8E9680] hover:text-[#E6D8C1]">✕</button>' +
         '</div>' +
-        '<h3 class="text-base font-bold text-[#F8E794] mb-1">' + escapeHtml(c.category) + '</h3>' +
-        '<div class="text-2xl font-bold text-[#BB6830]">' + c.percent + '%</div>';
+        '<h3 class="text-base font-bold text-[#E6D8C1] mb-1">' + escapeHtml(c.category) + '</h3>' +
+        '<div class="text-2xl font-bold text-[#A37C76]">' + c.percent + '%</div>';
       const btn = card.querySelector('button');
       btn.addEventListener('click', function () { toggleSelect(entry.bank, c.category); });
       container.appendChild(card);
